@@ -81,7 +81,7 @@ export default function TopBar({
             </div>
             {[
               { id: 'about', label: 'Tentang Saya' },
-              { id: 'projects', label: 'Daftar Proyek (7 Karya)' },
+              { id: 'projects', label: 'Daftar Proyek (8 Karya)' },
               { id: 'aksara', label: 'Game Aksara Loka (Itch.io)' },
               { id: 'credentials', label: 'Sertifikat & Pengalaman' },
               { id: 'contact', label: 'Hubungi Saya' },

@@ -19,7 +19,7 @@ export const PROFILE = {
   bio: 'Mahasiswa D3 Rekayasa Perangkat Lunak Aplikasi di Telkom University dengan ketertarikan kuat pada pengembangan perangkat lunak lintas platform. Terbiasa membangun solusi dari riset UI/UX di Figma hingga implementasi nyata di Web, Android (Jetpack Compose), Java OOP, dan Unity Game/VR.',
   highlights: [
     { label: 'IPK Saat Ini', value: '3,49 / 4,00' },
-    { label: 'Proyek Selesai', value: '7+ Proyek' },
+    { label: 'Proyek Karya', value: '8 Proyek' },
     { label: 'Sertifikasi Nasional', value: '3 Sertifikat' },
     { label: 'Kompetisi', value: 'GEMASTIK XVIII' },
   ],
@@ -32,19 +32,41 @@ export const SKILLS = [
   },
   {
     group: 'Platform & Framework',
-    items: ['Jetpack Compose', 'Room Database', 'Unity Engine', 'VR SDK', 'React', 'Google OAuth / MFA'],
+    items: ['Jetpack Compose', 'Room Database', 'Firebase', 'Unity Engine', 'React', 'Google OAuth / MFA'],
   },
   {
-    group: 'UI/UX & Desain',
-    items: ['Figma', 'Design System', 'Wireframing', 'Interactive Prototyping', 'User Research'],
+    group: '3D, AR & Creative Tech',
+    items: ['TouchDesigner', 'Effect House (TikTok AR)', 'Unity VR SDK', '3D & Interactive Visuals'],
   },
   {
-    group: 'Konsep & Lainnya',
-    items: ['OOP & Modular Architecture', 'RBAC & Auth Security', 'Data Science & Deep Learning', 'Public Speaking / MC'],
+    group: 'UI/UX & Lainnya',
+    items: ['Figma', 'Design System', 'Prototyping', 'OOP & RBAC', 'Data Science & Deep Learning', 'Public Speaking / MC'],
   },
 ]
 
 export const PROJECTS = [
+  {
+    id: 'jasun-store',
+    title: 'Jasun Store',
+    subtitle: 'E-Commerce Toko Baju Android · Click & Collect (On-Going)',
+    semester: 'Sedang Dikembangkan',
+    category: 'Android',
+    role: 'Android & Firebase Developer',
+    featured: true,
+    accent: '#B5651D',
+    code: 'PRJ-01',
+    summary:
+      'Aplikasi e-commerce Android untuk brand pakaian Jasun dengan fitur unggulan Click & Collect (Kirim ke Rumah atau Ambil di Toko) dan sinkronisasi Firebase real-time.',
+    details:
+      'Dirancang dengan dua modul terpisah: Modul Pelanggan (autentikasi email, katalog baju dengan pencarian & filter kategori Kaos/Kemeja/Jaket/Celana, keranjang belanja, checkout fleksibel Click & Collect, serta pelacakan status pesanan real-time) dan Modul Admin Toko (CRUD produk, dashboard pesanan masuk berlabel [KIRIM]/[AMBIL], ringkasan analitik penjualan, serta pembaruan status pesanan langsung ke layar pelanggan).',
+    highlights: [
+      'Checkout fleksibel Click & Collect (Home Delivery / Store Pickup)',
+      'Sinkronisasi data & pelacakan status pesanan real-time via Firebase',
+      'Dual Modul: Pelanggan (Cart & Filter) + Admin (CRUD & Sales Analytics)',
+    ],
+    tech: ['Android', 'Firebase', 'Click & Collect', 'Shopping Cart', 'CRUD & Analytics'],
+    github: 'https://github.com/Cibayy',
+  },
   {
     id: 'smartcrm',
     title: 'SmartCRM',
@@ -54,7 +76,7 @@ export const PROJECTS = [
     role: 'Backend / Auth Developer',
     featured: true,
     accent: '#D95D39',
-    code: 'PRJ-01',
+    code: 'PRJ-02',
     summary:
       'Platform manajemen hubungan pelanggan (CRM) tingkat enterprise dengan fokus pada sistem autentikasi dan manajemen hak akses yang aman.',
     details:
@@ -76,7 +98,7 @@ export const PROJECTS = [
     role: 'Game Developer (Unity)',
     featured: true,
     accent: '#2D6A4F',
-    code: 'PRJ-02',
+    code: 'PRJ-03',
     summary:
       'Gim petualangan 2D Pixel Art bertema budaya Nusantara yang sudah dipublikasikan di Itch.io—mengajak pemain memulihkan aksara daerah Indonesia.',
     details:
@@ -101,7 +123,7 @@ export const PROJECTS = [
     role: 'Android Developer',
     featured: true,
     accent: '#3A6EA5',
-    code: 'PRJ-03',
+    code: 'PRJ-04',
     summary:
       'Aplikasi Android modern untuk mencatat, mengelompokkan, dan memantau daftar barang impian secara terorganisasi.',
     details:
@@ -123,7 +145,7 @@ export const PROJECTS = [
     role: 'VR & Unity Developer',
     featured: false,
     accent: '#8F4F9F',
-    code: 'PRJ-04',
+    code: 'PRJ-05',
     summary:
       'Gim simulasi bowling berbasis Virtual Reality yang imersif dengan fisika lemparan alami dan papan skor real-time.',
     details:
@@ -145,7 +167,7 @@ export const PROJECTS = [
     role: 'UI/UX Designer',
     featured: false,
     accent: '#C87D28',
-    code: 'PRJ-05',
+    code: 'PRJ-06',
     summary:
       'Perancangan produk end-to-end platform booking lapangan olahraga real-time untuk pengguna sekaligus pengelola venue.',
     details:
@@ -167,7 +189,7 @@ export const PROJECTS = [
     role: 'Java Developer',
     featured: false,
     accent: '#6F4E37',
-    code: 'PRJ-06',
+    code: 'PRJ-07',
     summary:
       'Modernisasi pencatatan transaksi warung kopi dengan arsitektur OOP modular dan pemisahan hak akses Kasir & Admin.',
     details:
@@ -189,7 +211,7 @@ export const PROJECTS = [
     role: 'UI/UX Designer',
     featured: false,
     accent: '#2B7A78',
-    code: 'PRJ-07',
+    code: 'PRJ-08',
     summary:
       'Platform website yang memudahkan pengguna mencari informasi lapangan olahraga, memilih jadwal, dan melakukan pemesanan.',
     details:

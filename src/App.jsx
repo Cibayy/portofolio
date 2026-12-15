@@ -30,7 +30,7 @@ const APPS = [
   },
   {
     id: 'projects',
-    title: 'Daftar Proyek (7 Karya)',
+    title: 'Daftar Proyek (8 Karya)',
     shortLabel: 'Proyek',
     badge: 'KARYA',
     defaultPosition: { x: 210, y: 66 },

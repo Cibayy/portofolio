@@ -23,6 +23,7 @@ function InteractiveProjectPreview({ project }) {
   const [bowlingRolling, setBowlingRolling] = useState(false)
   const [bookedSlot, setBookedSlot] = useState('19:00')
   const [coffeeQty, setCoffeeQty] = useState(2)
+  const [deliveryMode, setDeliveryMode] = useState('kirim')
 
   return (
     <div
@@ -54,6 +55,31 @@ function InteractiveProjectPreview({ project }) {
 
         {/* Project-specific interactive mini widget */}
         <div className="shrink-0">
+          {project.id === 'jasun-store' && (
+            <div className="flex items-center gap-1 rounded-md border border-white/40 bg-black/25 p-1">
+              {[
+                { id: 'kirim', label: '🚚 Kirim' },
+                { id: 'ambil', label: '🏪 Ambil di Toko' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    playClick()
+                    setDeliveryMode(opt.id)
+                  }}
+                  className={`rounded px-2 py-1 font-mono-code text-[10px] font-bold transition-all cursor-pointer ${
+                    deliveryMode === opt.id
+                      ? 'bg-white text-[#191917]'
+                      : 'text-white/85 hover:bg-white/15'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {project.id === 'smartcrm' && (
             <button
               type="button"

@@ -6,9 +6,9 @@ import { playClick } from '../utils/sound'
 
 const ROTATING_ROLES = [
   'Software Engineer · Generalist',
-  'Web & Backend Developer',
-  'Android · Jetpack Compose',
-  'Unity Game & VR Developer',
+  'Android · Jetpack Compose & Firebase',
+  'Unity Game, VR & AR Developer',
+  'Creative Tech · TouchDesigner & Effect House',
   'UI/UX Designer · Figma',
 ]
 
@@ -94,7 +94,7 @@ export default function AboutApp({ onOpenApp }) {
       >
         <span className="font-bold text-[var(--accent)]">Cara menjelajah: </span>
         Klik tombol di bawah atau menu di bagian bawah layar untuk melihat{' '}
-        <strong>7 proyek kuliah</strong>, <strong>game Aksara Loka di Itch.io</strong>,{' '}
+        <strong>8 proyek karya</strong>, <strong>game Aksara Loka di Itch.io</strong>,{' '}
         <strong>sertifikat</strong>, maupun <strong>kontak magang</strong>.
       </div>
 
@@ -118,7 +118,7 @@ export default function AboutApp({ onOpenApp }) {
           className="inline-flex items-center gap-1.5 rounded-md border-2 px-3.5 py-2 text-xs font-bold text-[#FAF8F3] shadow-[3px_3px_0px_var(--shadow)] active:translate-y-[1px] cursor-pointer"
         >
           <FolderKanban className="h-3.5 w-3.5" />
-          Lihat 7 Proyek
+          Lihat 8 Proyek
         </button>
 
         <a
