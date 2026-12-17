@@ -1,111 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --bg-desktop: #EFECE3;
-  --bg-dot: rgba(26, 26, 24, 0.13);
-  --surface: #FAF8F3;
-  --surface-alt: #F1EDE2;
-  --ink: #191917;
-  --ink-muted: #5A5850;
-  --border: #191917;
-  --accent: #D95D39;
-  --accent-soft: #FDECE6;
-  --accent-2: #2D6A4F;
-  --shadow: #191917;
-  --topbar: rgba(250, 248, 243, 0.92);
+  --bg: #F6F7F9;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EEF0F4;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --accent: #7F1D1D;
+  --accent-bright: #991B1B;
+  --accent-soft: rgba(127, 29, 29, 0.08);
+  --accent-2: #0F766E;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --dot: rgba(15, 23, 42, 0.07);
 }
 
 [data-theme="dark"] {
-  --bg-desktop: #131615;
-  --bg-dot: rgba(235, 242, 236, 0.1);
-  --surface: #1B201E;
-  --surface-alt: #232A27;
-  --ink: #EEF2EF;
-  --ink-muted: #98ABA0;
-  --border: #495951;
-  --accent: #E87A56;
-  --accent-soft: rgba(232, 122, 86, 0.16);
-  --accent-2: #48A878;
-  --shadow: #070908;
-  --topbar: rgba(27, 32, 30, 0.92);
+  --bg: #0B0F14;
+  --bg-elevated: #121821;
+  --bg-subtle: #1A222E;
+  --ink: #F1F5F9;
+  --ink-muted: #94A3B8;
+  --border: rgba(241, 245, 249, 0.1);
+  --border-strong: rgba(241, 245, 249, 0.2);
+  --accent: #F87171;
+  --accent-bright: #EF4444;
+  --accent-soft: rgba(248, 113, 113, 0.13);
+  --accent-2: #2DD4BF;
+  --nav-bg: rgba(18, 24, 33, 0.82);
+  --dot: rgba(241, 245, 249, 0.07);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-desktop);
+  background-color: var(--bg);
   color: var(--ink);
-  transition: background-color 0.28s ease, color 0.28s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-.font-pixel {
-  font-family: 'Silkscreen', monospace;
-}
-
-.font-serif-display {
-  font-family: 'Instrument Serif', Georgia, serif;
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
 }
 
 .font-mono-code {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Tactile dot-grid desktop wallpaper */
-.os-wallpaper {
-  background-color: var(--bg-desktop);
-  background-image:
-    radial-gradient(var(--bg-dot) 1.35px, transparent 1.35px),
-    radial-gradient(var(--bg-dot) 1.35px, transparent 1.35px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
-  transition: background-color 0.28s ease;
+.tech-grid-bg {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
 }
 
-/* Classic Macintosh-inspired horizontal titlebar stripes */
-.retro-stripes {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    color-mix(in srgb, var(--border) 18%, transparent) 2px,
-    color-mix(in srgb, var(--border) 18%, transparent) 3.5px
-  );
-}
-
-/* Hard retro offset shadow */
-.retro-shadow {
-  box-shadow: 5px 5px 0px var(--shadow);
-}
-
-.retro-shadow-sm {
-  box-shadow: 3px 3px 0px var(--shadow);
-}
-
-.retro-shadow-active {
-  box-shadow: 8px 8px 0px var(--shadow);
-}
-
-/* Custom sleek retro scrollbar */
-.os-scroll::-webkit-scrollbar {
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-
-.os-scroll::-webkit-scrollbar-track {
-  background: var(--surface-alt);
-  border-left: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+::-webkit-scrollbar-track {
+  background: var(--bg);
 }
-
-.os-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--ink) 35%, transparent);
-  border: 2px solid var(--surface-alt);
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }
-
-.os-scroll::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
