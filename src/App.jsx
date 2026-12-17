@@ -31,7 +31,7 @@ const APPS = [
   },
   {
     id: 'projects',
-    title: 'Daftar Proyek (9 Karya)',
+    title: 'Daftar Proyek (8 Karya)',
     shortLabel: 'Proyek',
     badge: 'KARYA + FIGMA',
     defaultPosition: { x: 185, y: 58 },

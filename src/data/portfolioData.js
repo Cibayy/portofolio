@@ -19,7 +19,7 @@ export const PROFILE = {
   bio: 'Mahasiswa D3 Rekayasa Perangkat Lunak Aplikasi di Telkom University dengan ketertarikan kuat pada pengembangan perangkat lunak lintas platform. Terbiasa membangun solusi dari riset UI/UX di Figma hingga implementasi nyata di Web, Android (Jetpack Compose), Java OOP, dan Unity Game/VR.',
   highlights: [
     { label: 'IPK Saat Ini', value: '3,49 / 4,00' },
-    { label: 'Proyek Karya', value: '9 Proyek' },
+    { label: 'Proyek Karya', value: '8 Proyek' },
     { label: 'Sertifikasi Nasional', value: '3 Sertifikat' },
     { label: 'Kompetisi', value: 'GEMASTIK XVIII' },
   ],
@@ -68,10 +68,9 @@ export const PROJECTS = [
     github: 'https://github.com/Cibayy',
     figmaUrl: 'https://www.figma.com/design/n06Y6uSMexBd9B3lhd9gA6/Jasun?node-id=0-1',
     screens: [
-      { src: './designs/jasun-home.png', caption: 'Beranda & Katalog Jasun Store (Maroon)' },
+      { src: './designs/jasun-home.png', caption: 'Beranda & Katalog Pelanggan — Jasun Store' },
       { src: './designs/jasun-detail.png', caption: 'Detail Produk & Pilihan Ukuran' },
       { src: './designs/jasun-checkout.png', caption: 'Checkout Fleksibel — Click & Collect' },
-      { src: './designs/jasun-admin.png', caption: 'Dashboard Admin & Analitik Penjualan' },
     ],
   },
   {
@@ -172,8 +171,8 @@ export const PROJECTS = [
     semester: 'Semester 3',
     category: 'UI/UX',
     role: 'UI/UX Designer',
-    featured: true,
-    accent: '#0F766E',
+    featured: false,
+    accent: '#C87D28',
     code: 'PRJ-06',
     summary:
       'Perancangan produk end-to-end platform booking lapangan olahraga real-time untuk pengguna sekaligus pengelola venue.',
@@ -186,40 +185,6 @@ export const PROJECTS = [
     ],
     tech: ['Figma', 'User Research', 'Wireframing', 'Design System', 'Prototyping'],
     github: 'https://github.com/Cibayy',
-    figmaUrl: 'https://www.figma.com/design/IWw4j6C0JcMb8SP9AupEXz/SPORTIFY-FIELD-BOOKING-APP?node-id=0-1',
-    screens: [
-      { src: './designs/sportify-dashboard.png', caption: 'Dashboard Utama Sportify Field' },
-      { src: './designs/sportify-booking.png', caption: 'Halaman Pemilihan Jadwal & Booking Lapangan' },
-      { src: './designs/sportify-payment.png', caption: 'Halaman Konfirmasi & Pembayaran' },
-    ],
-  },
-  {
-    id: 'food-apps',
-    title: 'Food Apps',
-    subtitle: 'Desain Aplikasi Pemesanan Makanan Mobile',
-    semester: '2025',
-    category: 'UI/UX',
-    role: 'UI/UX Designer',
-    featured: true,
-    accent: '#C2410C',
-    code: 'PRJ-07',
-    summary:
-      'Eksplorasi desain antarmuka aplikasi pemesanan makanan mobile dengan fokus pada katalog hidangan, pencarian cepat, menu favorit, dan riwayat pesanan.',
-    details:
-      'Dirancang penuh di Figma mencakup alur Sign Up (Email, Google, Facebook), halaman Lobby menu yang menggugah selera, fitur Search & Filter menu, daftar Favorite Menu, hingga Order History dan pengaturan akun/pembayaran.',
-    highlights: [
-      'Alur onboarding & autentikasi multi-metode (Google & Facebook)',
-      'Katalog lobby, pencarian cepat & halaman Menu Favorit',
-      'Antarmuka mobile modern siap implementasi Android/iOS',
-    ],
-    tech: ['Figma', 'Mobile UI', 'Interactive Prototype', 'User Flow'],
-    github: 'https://github.com/Cibayy',
-    figmaUrl: 'https://www.figma.com/design/ByzeBxYhSB76vHI342kOmn/Food-Apps?node-id=42-2',
-    screens: [
-      { src: './designs/food-lobby.png', caption: 'Lobby & Katalog Menu Utama' },
-      { src: './designs/food-search.png', caption: 'Pencarian & Filter Menu' },
-      { src: './designs/food-favorite.png', caption: 'Halaman Menu Favorit' },
-    ],
   },
   {
     id: 'warkop-yanti',
@@ -230,7 +195,7 @@ export const PROJECTS = [
     role: 'Java Developer',
     featured: false,
     accent: '#6F4E37',
-    code: 'PRJ-08',
+    code: 'PRJ-07',
     summary:
       'Modernisasi pencatatan transaksi warung kopi dengan arsitektur OOP modular dan pemisahan hak akses Kasir & Admin.',
     details:
@@ -252,7 +217,7 @@ export const PROJECTS = [
     role: 'UI/UX Designer',
     featured: false,
     accent: '#2B7A78',
-    code: 'PRJ-09',
+    code: 'PRJ-08',
     summary:
       'Platform website yang memudahkan pengguna mencari informasi lapangan olahraga, memilih jadwal, dan melakukan pemesanan.',
     details:

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 const BOOT_LOGS = [
   'Selamat datang di Portofolio Muhammad Iqbal Gibrany',
   'Memuat profil & pendidikan (D3 RPLA Telkom University)... [OK]',
-  'Memuat 9 proyek Web, Android, Figma UI/UX, Game/VR & AR... [OK]',
+  'Memuat 8 proyek Web, Android, Figma UI/UX, Game/VR & AR... [OK]',
   'Menghubungkan tautan Game Aksara Loka (Itch.io)... [OK]',
   'Menyiapkan tampilan desktop interaktif...',
 ]
