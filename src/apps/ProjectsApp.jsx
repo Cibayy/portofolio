@@ -331,7 +331,7 @@ function InteractiveProjectPreview({ project }) {
 
           {project.id === 'food-apps' && (
             <span className="rounded-md border border-white/40 bg-black/30 px-2.5 py-1.5 font-mono-code text-[10px] font-bold">
-              🍔 MOBILE UI · 3 LAYAR
+              🍔 MOBILE UI/UX
             </span>
           )}
         </div>

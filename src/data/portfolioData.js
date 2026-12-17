@@ -19,7 +19,7 @@ export const PROFILE = {
   bio: 'Mahasiswa D3 Rekayasa Perangkat Lunak Aplikasi di Telkom University dengan ketertarikan kuat pada pengembangan perangkat lunak lintas platform. Terbiasa membangun solusi dari riset UI/UX di Figma hingga implementasi nyata di Web, Android (Jetpack Compose), Java OOP, dan Unity Game/VR.',
   highlights: [
     { label: 'IPK Saat Ini', value: '3,49 / 4,00' },
-    { label: 'Proyek Karya', value: '8 Proyek' },
+    { label: 'Proyek Karya', value: '9 Proyek' },
     { label: 'Sertifikasi Nasional', value: '3 Sertifikat' },
     { label: 'Kompetisi', value: 'GEMASTIK XVIII' },
   ],
@@ -187,6 +187,28 @@ export const PROJECTS = [
     github: 'https://github.com/Cibayy',
   },
   {
+    id: 'food-apps',
+    title: 'Food Apps',
+    subtitle: 'Desain Aplikasi Pemesanan Makanan Mobile',
+    semester: '2025',
+    category: 'UI/UX',
+    role: 'UI/UX Designer',
+    featured: false,
+    accent: '#C2410C',
+    code: 'PRJ-07',
+    summary:
+      'Eksplorasi desain antarmuka aplikasi pemesanan makanan mobile dengan fokus pada katalog hidangan, pencarian cepat, menu favorit, dan riwayat pesanan.',
+    details:
+      'Dirancang penuh mencakup alur Sign Up (Email, Google, Facebook), halaman Lobby menu, fitur Search & Filter menu, daftar Favorite Menu, hingga Order History dan pengaturan akun/pembayaran.',
+    highlights: [
+      'Alur onboarding & autentikasi multi-metode (Google & Facebook)',
+      'Katalog lobby, pencarian cepat & halaman Menu Favorit',
+      'Antarmuka mobile modern siap implementasi Android/iOS',
+    ],
+    tech: ['Figma', 'Mobile UI', 'Interactive Prototype', 'User Flow'],
+    github: 'https://github.com/Cibayy',
+  },
+  {
     id: 'warkop-yanti',
     title: 'Warkop Yanti POS',
     subtitle: 'Sistem Informasi Penjualan Berbasis Java',
@@ -195,7 +217,7 @@ export const PROJECTS = [
     role: 'Java Developer',
     featured: false,
     accent: '#6F4E37',
-    code: 'PRJ-07',
+    code: 'PRJ-08',
     summary:
       'Modernisasi pencatatan transaksi warung kopi dengan arsitektur OOP modular dan pemisahan hak akses Kasir & Admin.',
     details:
@@ -217,7 +239,7 @@ export const PROJECTS = [
     role: 'UI/UX Designer',
     featured: false,
     accent: '#2B7A78',
-    code: 'PRJ-08',
+    code: 'PRJ-09',
     summary:
       'Platform website yang memudahkan pengguna mencari informasi lapangan olahraga, memilih jadwal, dan melakukan pemesanan.',
     details:
