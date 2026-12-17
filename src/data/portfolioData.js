@@ -19,7 +19,7 @@ export const PROFILE = {
   bio: 'Mahasiswa D3 Rekayasa Perangkat Lunak Aplikasi di Telkom University dengan ketertarikan kuat pada pengembangan perangkat lunak lintas platform. Terbiasa membangun solusi dari riset UI/UX di Figma hingga implementasi nyata di Web, Android (Jetpack Compose), Java OOP, dan Unity Game/VR.',
   highlights: [
     { label: 'IPK Saat Ini', value: '3,49 / 4,00' },
-    { label: 'Proyek Karya', value: '8 Proyek' },
+    { label: 'Proyek Karya', value: '9 Proyek' },
     { label: 'Sertifikasi Nasional', value: '3 Sertifikat' },
     { label: 'Kompetisi', value: 'GEMASTIK XVIII' },
   ],
@@ -51,12 +51,12 @@ export const PROJECTS = [
     subtitle: 'E-Commerce Toko Baju Android · Click & Collect (On-Going)',
     semester: 'Sedang Dikembangkan',
     category: 'Android',
-    role: 'Android & Firebase Developer',
+    role: 'Android & UI/UX Developer',
     featured: true,
-    accent: '#B5651D',
+    accent: '#7F1D1D',
     code: 'PRJ-01',
     summary:
-      'Aplikasi e-commerce Android untuk brand pakaian Jasun dengan fitur unggulan Click & Collect (Kirim ke Rumah atau Ambil di Toko) dan sinkronisasi Firebase real-time.',
+      'Aplikasi e-commerce Android untuk brand pakaian Jasun bertema merah maroon dengan fitur unggulan Click & Collect (Kirim ke Rumah atau Ambil di Toko) dan sinkronisasi Firebase real-time.',
     details:
       'Dirancang dengan dua modul terpisah: Modul Pelanggan (autentikasi email, katalog baju dengan pencarian & filter kategori Kaos/Kemeja/Jaket/Celana, keranjang belanja, checkout fleksibel Click & Collect, serta pelacakan status pesanan real-time) dan Modul Admin Toko (CRUD produk, dashboard pesanan masuk berlabel [KIRIM]/[AMBIL], ringkasan analitik penjualan, serta pembaruan status pesanan langsung ke layar pelanggan).',
     highlights: [
@@ -64,8 +64,15 @@ export const PROJECTS = [
       'Sinkronisasi data & pelacakan status pesanan real-time via Firebase',
       'Dual Modul: Pelanggan (Cart & Filter) + Admin (CRUD & Sales Analytics)',
     ],
-    tech: ['Android', 'Firebase', 'Click & Collect', 'Shopping Cart', 'CRUD & Analytics'],
+    tech: ['Android', 'Firebase', 'Figma', 'Click & Collect', 'CRUD & Analytics'],
     github: 'https://github.com/Cibayy',
+    figmaUrl: 'https://www.figma.com/design/n06Y6uSMexBd9B3lhd9gA6/Jasun?node-id=0-1',
+    screens: [
+      { src: './designs/jasun-home.png', caption: 'Beranda & Katalog Jasun Store (Maroon)' },
+      { src: './designs/jasun-detail.png', caption: 'Detail Produk & Pilihan Ukuran' },
+      { src: './designs/jasun-checkout.png', caption: 'Checkout Fleksibel — Click & Collect' },
+      { src: './designs/jasun-admin.png', caption: 'Dashboard Admin & Analitik Penjualan' },
+    ],
   },
   {
     id: 'smartcrm',
@@ -165,8 +172,8 @@ export const PROJECTS = [
     semester: 'Semester 3',
     category: 'UI/UX',
     role: 'UI/UX Designer',
-    featured: false,
-    accent: '#C87D28',
+    featured: true,
+    accent: '#0F766E',
     code: 'PRJ-06',
     summary:
       'Perancangan produk end-to-end platform booking lapangan olahraga real-time untuk pengguna sekaligus pengelola venue.',
@@ -179,6 +186,40 @@ export const PROJECTS = [
     ],
     tech: ['Figma', 'User Research', 'Wireframing', 'Design System', 'Prototyping'],
     github: 'https://github.com/Cibayy',
+    figmaUrl: 'https://www.figma.com/design/IWw4j6C0JcMb8SP9AupEXz/SPORTIFY-FIELD-BOOKING-APP?node-id=0-1',
+    screens: [
+      { src: './designs/sportify-dashboard.png', caption: 'Dashboard Utama Sportify Field' },
+      { src: './designs/sportify-booking.png', caption: 'Halaman Pemilihan Jadwal & Booking Lapangan' },
+      { src: './designs/sportify-payment.png', caption: 'Halaman Konfirmasi & Pembayaran' },
+    ],
+  },
+  {
+    id: 'food-apps',
+    title: 'Food Apps',
+    subtitle: 'Desain Aplikasi Pemesanan Makanan Mobile',
+    semester: '2025',
+    category: 'UI/UX',
+    role: 'UI/UX Designer',
+    featured: true,
+    accent: '#C2410C',
+    code: 'PRJ-07',
+    summary:
+      'Eksplorasi desain antarmuka aplikasi pemesanan makanan mobile dengan fokus pada katalog hidangan, pencarian cepat, menu favorit, dan riwayat pesanan.',
+    details:
+      'Dirancang penuh di Figma mencakup alur Sign Up (Email, Google, Facebook), halaman Lobby menu yang menggugah selera, fitur Search & Filter menu, daftar Favorite Menu, hingga Order History dan pengaturan akun/pembayaran.',
+    highlights: [
+      'Alur onboarding & autentikasi multi-metode (Google & Facebook)',
+      'Katalog lobby, pencarian cepat & halaman Menu Favorit',
+      'Antarmuka mobile modern siap implementasi Android/iOS',
+    ],
+    tech: ['Figma', 'Mobile UI', 'Interactive Prototype', 'User Flow'],
+    github: 'https://github.com/Cibayy',
+    figmaUrl: 'https://www.figma.com/design/ByzeBxYhSB76vHI342kOmn/Food-Apps?node-id=42-2',
+    screens: [
+      { src: './designs/food-lobby.png', caption: 'Lobby & Katalog Menu Utama' },
+      { src: './designs/food-search.png', caption: 'Pencarian & Filter Menu' },
+      { src: './designs/food-favorite.png', caption: 'Halaman Menu Favorit' },
+    ],
   },
   {
     id: 'warkop-yanti',
@@ -189,7 +230,7 @@ export const PROJECTS = [
     role: 'Java Developer',
     featured: false,
     accent: '#6F4E37',
-    code: 'PRJ-07',
+    code: 'PRJ-08',
     summary:
       'Modernisasi pencatatan transaksi warung kopi dengan arsitektur OOP modular dan pemisahan hak akses Kasir & Admin.',
     details:
@@ -211,7 +252,7 @@ export const PROJECTS = [
     role: 'UI/UX Designer',
     featured: false,
     accent: '#2B7A78',
-    code: 'PRJ-08',
+    code: 'PRJ-09',
     summary:
       'Platform website yang memudahkan pengguna mencari informasi lapangan olahraga, memilih jadwal, dan melakukan pemesanan.',
     details:

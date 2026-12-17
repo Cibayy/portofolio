@@ -3,8 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Figma,
   Gamepad2,
+  Image as ImageIcon,
   Lock,
+  Maximize2,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
@@ -12,6 +17,137 @@ import { PROJECTS } from '../data/portfolioData'
 import { playClick, playSuccess } from '../utils/sound'
 
 const CATEGORIES = ['Semua', 'Web & Backend', 'Android', 'Game & VR', 'UI/UX']
+
+function FigmaGalleryCarousel({ screens, accent, onOpenLightbox }) {
+  const [idx, setIdx] = useState(0)
+
+  useEffect(() => {
+    setIdx(0)
+  }, [screens])
+
+  if (!screens || screens.length === 0) return null
+
+  return (
+    <div
+      style={{
+        backgroundColor: 'var(--surface-alt)',
+        borderColor: 'var(--border)',
+      }}
+      className="rounded-md border-2 overflow-hidden"
+    >
+      {/* Top Bar */}
+      <div
+        style={{ borderColor: 'var(--border)' }}
+        className="flex items-center justify-between border-b px-3 py-1.5 text-[11px]"
+      >
+        <span className="inline-flex items-center gap-1.5 font-mono-code font-bold text-[var(--ink-muted)] truncate">
+          <ImageIcon className="h-3.5 w-3.5 text-[var(--accent)] shrink-0" />
+          <span className="truncate">{screens[idx].caption}</span>
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            playClick()
+            onOpenLightbox(screens, idx)
+          }}
+          className="inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-mono-code text-[10px] font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)] cursor-pointer"
+        >
+          <Maximize2 className="h-3 w-3" />
+          Perbesar
+        </button>
+      </div>
+
+      {/* Main Image Stage */}
+      <div
+        style={{ backgroundColor: `color-mix(in srgb, ${accent} 10%, var(--surface))` }}
+        className="relative flex h-64 items-center justify-center p-3"
+      >
+        {screens.length > 1 && (
+          <button
+            type="button"
+            onClick={() => {
+              playClick()
+              setIdx((idx - 1 + screens.length) % screens.length)
+            }}
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderColor: 'var(--border)',
+            }}
+            className="absolute left-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] shadow-[2px_2px_0px_var(--shadow)] hover:bg-[var(--accent-soft)] cursor-pointer"
+            aria-label="Layar sebelumnya"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        )}
+
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={screens[idx].src}
+            src={screens[idx].src}
+            alt={screens[idx].caption}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => {
+              playClick()
+              onOpenLightbox(screens, idx)
+            }}
+            style={{ borderColor: 'var(--border)' }}
+            className="max-h-full max-w-[82%] rounded border bg-white object-contain shadow-md cursor-zoom-in"
+          />
+        </AnimatePresence>
+
+        {screens.length > 1 && (
+          <button
+            type="button"
+            onClick={() => {
+              playClick()
+              setIdx((idx + 1) % screens.length)
+            }}
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderColor: 'var(--border)',
+            }}
+            className="absolute right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] shadow-[2px_2px_0px_var(--shadow)] hover:bg-[var(--accent-soft)] cursor-pointer"
+            aria-label="Layar berikutnya"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Thumbnail Strip */}
+      <div
+        style={{ borderColor: 'var(--border)' }}
+        className="flex items-center justify-center gap-2 border-t px-3 py-2 overflow-x-auto"
+      >
+        {screens.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => {
+              playClick()
+              setIdx(i)
+            }}
+            style={{
+              borderColor: i === idx ? 'var(--accent)' : 'var(--border)',
+            }}
+            className={`relative h-11 w-14 shrink-0 overflow-hidden rounded border-2 bg-white transition-all cursor-pointer ${
+              i === idx ? 'scale-105 opacity-100' : 'opacity-55 hover:opacity-90'
+            }`}
+          >
+            <img
+              src={s.src}
+              alt={s.caption}
+              className="h-full w-full object-cover object-top"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function InteractiveProjectPreview({ project }) {
   const [authUnlocked, setAuthUnlocked] = useState(false)
@@ -31,9 +167,8 @@ function InteractiveProjectPreview({ project }) {
         backgroundColor: project.accent,
         borderColor: 'var(--border)',
       }}
-      className="relative flex min-h-[146px] w-full flex-col justify-between overflow-hidden rounded-md border-2 p-3.5 text-[#FAF8F3]"
+      className="relative flex min-h-[126px] w-full flex-col justify-between overflow-hidden rounded-md border-2 p-3.5 text-[#FAF8F3]"
     >
-      {/* Subtle geometric grid inside preview */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{
@@ -43,10 +178,10 @@ function InteractiveProjectPreview({ project }) {
         }}
       />
 
-      <div className="relative flex items-center justify-between gap-2">
+      <div className="relative flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono-code text-[10px] font-bold tracking-wider">
-            {project.code} · INTERAKTIF
+            {project.code} · {project.screens ? 'DESAIN ASLI FIGMA' : 'INTERAKTIF'}
           </span>
           <p className="mt-1 font-serif-display text-2xl sm:text-3xl leading-none">
             {project.title}
@@ -193,6 +328,12 @@ function InteractiveProjectPreview({ project }) {
               ⚔️ 2D PIXEL · ITCH.IO
             </motion.div>
           )}
+
+          {project.id === 'food-apps' && (
+            <span className="rounded-md border border-white/40 bg-black/30 px-2.5 py-1.5 font-mono-code text-[10px] font-bold">
+              🍔 MOBILE UI · 3 LAYAR
+            </span>
+          )}
         </div>
       </div>
 
@@ -201,7 +342,7 @@ function InteractiveProjectPreview({ project }) {
   )
 }
 
-export default function ProjectsApp({ onOpenApp, initialProjectId }) {
+export default function ProjectsApp({ onOpenApp, initialProjectId, onOpenLightbox }) {
   const [activeCategory, setActiveCategory] = useState('Semua')
   const [selectedId, setSelectedId] = useState(initialProjectId || PROJECTS[0].id)
 
@@ -273,7 +414,7 @@ export default function ProjectsApp({ onOpenApp, initialProjectId }) {
           className="os-scroll md:col-span-5 md:border-r-2 overflow-y-auto p-3 space-y-2"
         >
           <p className="px-1 font-mono-code text-[10px] text-[var(--ink-muted)]">
-            Pilih proyek untuk melihat detail & demo mini:
+            Pilih proyek untuk melihat desain & demo mini:
           </p>
           {filtered.map((project) => {
             const isSelected = selectedProject?.id === project.id
@@ -292,21 +433,34 @@ export default function ProjectsApp({ onOpenApp, initialProjectId }) {
                 }}
                 className="w-full rounded-md border-2 p-3 text-left transition-all hover:translate-x-0.5 cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="font-mono-code text-[10px] font-bold text-[var(--ink-muted)]">
                     {project.code} · {project.semester}
                   </span>
-                  {project.featured && (
-                    <span
-                      style={{
-                        backgroundColor: 'var(--accent)',
-                      }}
-                      className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-mono-code text-[9px] font-bold text-[#FAF8F3]"
-                    >
-                      <Sparkles className="h-2.5 w-2.5" />
-                      UNGGULAN
-                    </span>
-                  )}
+                  <div className="flex items-center gap-1">
+                    {project.screens && (
+                      <span
+                        style={{
+                          backgroundColor: 'var(--surface)',
+                          borderColor: 'var(--border)',
+                        }}
+                        className="inline-flex items-center gap-0.5 rounded border px-1.5 py-0.5 font-mono-code text-[9px] font-bold"
+                      >
+                        📸 {project.screens.length}
+                      </span>
+                    )}
+                    {project.featured && (
+                      <span
+                        style={{
+                          backgroundColor: 'var(--accent)',
+                        }}
+                        className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-mono-code text-[9px] font-bold text-[#FAF8F3]"
+                      >
+                        <Sparkles className="h-2.5 w-2.5" />
+                        UNGGULAN
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <p className="mt-1 text-sm font-bold leading-snug">{project.title}</p>
                 <p className="mt-0.5 line-clamp-2 text-xs text-[var(--ink-muted)]">
@@ -331,6 +485,15 @@ export default function ProjectsApp({ onOpenApp, initialProjectId }) {
               >
                 <InteractiveProjectPreview project={selectedProject} />
 
+                {/* Real Figma Screens Carousel when available */}
+                {selectedProject.screens && (
+                  <FigmaGalleryCarousel
+                    screens={selectedProject.screens}
+                    accent={selectedProject.accent}
+                    onOpenLightbox={onOpenLightbox}
+                  />
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="font-mono-code text-[11px] font-bold uppercase text-[var(--accent)]">
@@ -342,6 +505,23 @@ export default function ProjectsApp({ onOpenApp, initialProjectId }) {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
+                    {selectedProject.figmaUrl && (
+                      <a
+                        href={selectedProject.figmaUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => playClick()}
+                        style={{
+                          backgroundColor: 'var(--accent)',
+                          borderColor: 'var(--border)',
+                        }}
+                        className="inline-flex items-center gap-1 rounded border-[1.5px] px-2.5 py-1 text-xs font-bold text-[#FAF8F3] shadow-[2px_2px_0px_var(--shadow)]"
+                      >
+                        <Figma className="h-3.5 w-3.5" />
+                        Buka Figma
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                     {selectedProject.liveUrl && (
                       <a
                         href={selectedProject.liveUrl}

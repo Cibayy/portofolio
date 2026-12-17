@@ -27,7 +27,7 @@ export default function SpotlightSearch({
   const allItems = useMemo(() => {
     const appItems = [
       { id: 'app-about', label: 'Tentang Saya', sub: 'Profil, foto, IPK 3,49 & keahlian', group: 'Menu', action: () => onOpenApp('about') },
-      { id: 'app-projects', label: 'Daftar Proyek (8 Karya)', sub: 'Jasun Store, SmartCRM, Aksara-Loka, WishKu, VR Bowling, dll.', group: 'Menu', action: () => onOpenApp('projects') },
+      { id: 'app-projects', label: 'Daftar Proyek (9 Karya)', sub: 'Jasun Store, Sportify Field, Food Apps, SmartCRM, Aksara-Loka, dll.', group: 'Menu', action: () => onOpenApp('projects') },
       { id: 'app-aksara', label: 'Game Aksara Loka', sub: 'Main mini puzzle & link Itch.io', group: 'Menu', action: () => onOpenApp('aksara') },
       { id: 'app-creds', label: 'Sertifikat & Pengalaman', sub: 'GEMASTIK XVIII, 3 Sertifikasi Nasional, MC & Organisasi', group: 'Menu', action: () => onOpenApp('credentials') },
       { id: 'app-contact', label: 'Hubungi Saya', sub: 'WhatsApp, LinkedIn & GitHub untuk magang', group: 'Menu', action: () => onOpenApp('contact') },
